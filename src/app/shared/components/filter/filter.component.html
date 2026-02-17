@@ -1,0 +1,46 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label for="search">Search</label>
+                <input 
+                placeholder="type here..."
+                [(ngModel)]="searchedP"
+                type="text" class="form-control">
+            </div>
+        </div>
+        <div class="col-md-6 mt-4">
+            <select  class="form-control">
+                <option value="select">Search By Name</option>
+                <option value="select">Search By Disease</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Sr No.</th>
+                <th>Name</th>
+                <th>Disease</th>
+                <th>Age</th>
+                <th>Ward</th>
+                <th>Year of Admit</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of pArr | filter : searchedP; let i = index;">
+                <td>  
+                {{i +1}}
+                </td>
+                <td>{{p.name}}</td>
+                <td>{{p.disease}}</td>
+                <td>{{p.age}}</td>
+                <td>{{p.ward}}</td>
+                <td>{{p.yearAdmit}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
